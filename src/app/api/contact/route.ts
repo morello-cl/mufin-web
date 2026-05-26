@@ -49,7 +49,8 @@ export async function POST(req: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO ?? "ventas@mufin.cl";
-  const from = process.env.CONTACT_FROM ?? "mufin web <web@mufin.cl>";
+  // CONTACT_FROM debe usar un dominio verificado en Resend (ej: mail.mufin.cl).
+  const from = process.env.CONTACT_FROM ?? "mufin web <web@mail.mufin.cl>";
 
   if (!apiKey) {
     console.warn(
