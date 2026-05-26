@@ -1,0 +1,25 @@
+{
+  "header": "# Changelog\n\nTodos los cambios notables de mufin.cl se documentan acá.\n\nEl formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).\n",
+  "types": [
+    { "type": "feat", "section": "Agregado" },
+    { "type": "fix", "section": "Corregido" },
+    { "type": "perf", "section": "Cambiado" },
+    { "type": "refactor", "section": "Cambiado" },
+    { "type": "style", "section": "Cambiado" },
+    { "type": "revert", "section": "Removido" },
+    { "type": "seo", "section": "SEO" },
+    { "type": "security", "section": "Seguridad" },
+    { "type": "deps", "section": "Tech" },
+    { "type": "build", "section": "Tech" },
+    { "type": "ci", "section": "Tech", "hidden": true },
+    { "type": "chore", "section": "Tech", "hidden": true },
+    { "type": "docs", "section": "Tech", "hidden": true },
+    { "type": "test", "section": "Tech", "hidden": true }
+  ],
+  "commitUrlFormat": "https://github.com/morello-cl/mufin-web/commit/{{hash}}",
+  "compareUrlFormat": "https://github.com/morello-cl/mufin-web/compare/{{previousTag}}...{{currentTag}}",
+  "issueUrlFormat": "https://github.com/morello-cl/mufin-web/issues/{{id}}",
+  "userUrlFormat": "https://github.com/{{user}}",
+  "releaseCommitMessageFormat": "chore(release): {{currentTag}}",
+  "tagPrefix": "v"
+}
