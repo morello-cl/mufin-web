@@ -155,7 +155,7 @@ export function CtaContact() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between gap-4 pt-2">
+                <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-xs text-muted-foreground">
                     Al enviar aceptas la{" "}
                     <a
@@ -170,7 +170,7 @@ export function CtaContact() {
                     type="submit"
                     size="lg"
                     disabled={status === "loading"}
-                    className="ring-glow"
+                    className="ring-glow w-full sm:w-auto"
                   >
                     {status === "loading" ? (
                       <>

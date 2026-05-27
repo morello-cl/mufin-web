@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+    <section className="relative overflow-hidden pt-24 pb-16 sm:pt-40 sm:pb-28">
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 grid-fade" />
         <div className="absolute left-1/2 top-1/3 -z-10 h-[680px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,oklch(0.45_0.22_295/0.45),transparent)] blur-2xl" />
@@ -53,15 +53,15 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
-              className="mt-9 flex flex-wrap items-center gap-3"
+              className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             >
-              <Button asChild size="lg" className="ring-glow">
+              <Button asChild size="lg" className="ring-glow w-full sm:w-auto">
                 <Link href="#plataformas">
                   Conoce nuestras plataformas
                   <ArrowRight className="ml-1 h-4 w-4" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="ghost">
+              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto sm:border-transparent sm:bg-transparent">
                 <Link href="#contacto">
                   <MessageSquare className="mr-1.5 h-4 w-4" />
                   Hablar con nosotros
@@ -73,7 +73,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.35, ease: "easeOut" }}
-              className="mt-12 grid grid-cols-3 gap-6 border-t border-border/60 pt-8"
+              className="mt-10 grid grid-cols-3 gap-4 border-t border-border/60 pt-6 sm:mt-12 sm:gap-6 sm:pt-8"
             >
               <Stat label="Disponibilidad" value="99.9%" />
               <Stat label="Cloud" value="AWS · DO" />
@@ -93,7 +93,7 @@ export function Hero() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dd className="font-mono text-xl font-semibold tracking-tight sm:text-2xl">
+      <dd className="font-mono text-lg font-semibold tracking-tight sm:text-2xl">
         {value}
       </dd>
       <dt className="mt-1 text-xs text-muted-foreground">{label}</dt>
