@@ -4,38 +4,18 @@ Todos los cambios notables de mufin.cl se documentan acá.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
-## 🛠️ Cómo se mantiene
+## 0.1.1 (2026-05-27)
 
-Las nuevas versiones se generan **automáticamente** desde [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/).
 
-**Workflow:**
+### Agregado
 
-1. Trabaja normalmente y haz commits con prefijo, por ejemplo:
-   - `feat: agregar página de blog` → bump **minor** (0.1.0 → 0.2.0)
-   - `fix: corregir alt text del logo` → bump **patch** (0.1.0 → 0.1.1)
-   - `feat!: rediseñar navbar` o `BREAKING CHANGE:` en el body → bump **major** (0.1.0 → 1.0.0)
-   - `seo:`, `security:`, `perf:`, `refactor:`, `docs:`, `chore:`, `deps:` → según mapeo en `.versionrc.json`
+* lanzamiento inicial del sitio corporativo mufin.cl ([ac40d12](https://github.com/morello-cl/mufin-web/commit/ac40d12268c57a137d5671a1ec9cc421f5911db0)), closes [#8E2AC0](https://github.com/morello-cl/mufin-web/issues/8E2AC0) [#461FB6](https://github.com/morello-cl/mufin-web/issues/461FB6)
 
-2. Cuando quieras cortar una release, corre:
-   ```bash
-   npm run release           # auto-detecta bump según commits
-   npm run release:dry       # preview sin tocar nada
-   npm run release:minor     # forzar minor
-   npm run release:major     # forzar major
-   ```
 
-3. El comando bumpea `package.json`, actualiza este archivo, hace commit `chore(release): vX.Y.Z` y crea el tag `vX.Y.Z`.
+### Corregido
 
-4. Push: `git push --follow-tags origin main`.
-
-## [Unreleased]
-
-### Tech
-- Migración del deploy a Vercel (`vercel.json` con región `gru1` para baja latencia desde Chile).
-- Sacado `output: "standalone"` y `compress: false` de `next.config.ts` — Vercel maneja el runtime y la compresión nativamente.
-- Removida carpeta `deploy/` con configs de nginx/systemd (queda en el historial git por si en futuro se necesita self-host).
-- Skill `seo-optimizer` disponible localmente en `.claude/skills/` para futuras optimizaciones.
-- Documentación de deploy en `docs/vercel.md`.
+* ajustar responsive del hero y form de contacto en mobile ([7427ecd](https://github.com/morello-cl/mufin-web/commit/7427ecd418030bef15ebd3c1689f336e1d2d25d4))
+* alinear CONTACT_FROM default al subdominio verificado mail.mufin.cl ([b0dc8c3](https://github.com/morello-cl/mufin-web/commit/b0dc8c3179a3365b1a3479cfec899434ad15a99a))
 
 ## [0.1.0] - 2026-05-25
 
