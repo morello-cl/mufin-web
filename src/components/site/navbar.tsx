@@ -9,11 +9,12 @@ import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { href: "#plataformas", label: "Plataformas" },
-  { href: "#infraestructura", label: "Infraestructura" },
-  { href: "#seguridad", label: "Seguridad" },
-  { href: "#smart-city", label: "Smart City" },
-  { href: "#casos", label: "Casos" },
+  { href: "/#plataformas", label: "Plataformas" },
+  { href: "/#infraestructura", label: "Infraestructura" },
+  { href: "/#seguridad", label: "Seguridad" },
+  { href: "/#smart-city", label: "Smart City" },
+  { href: "/#casos", label: "Casos" },
+  { href: "/changelog", label: "Changelog" },
 ];
 
 export function Navbar() {
@@ -41,7 +42,7 @@ export function Navbar() {
           <Logo priority />
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Principal">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -53,19 +54,16 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <Button asChild variant="ghost" size="sm">
-            <Link href="#contacto">Hablar con nosotros</Link>
-          </Button>
-          <Button asChild size="sm" className="ring-glow">
-            <Link href="#plataformas">Ver plataformas</Link>
+            <Link href="/#contacto">Hablar con nosotros</Link>
           </Button>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border/60 text-foreground md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border/60 text-foreground lg:hidden"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
         >
@@ -80,9 +78,9 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="border-t border-border/60 bg-background/95 backdrop-blur-xl md:hidden"
+            className="border-t border-border/60 bg-background/95 backdrop-blur-xl lg:hidden"
           >
-            <div className="container-page flex flex-col gap-1 py-4">
+            <nav className="container-page flex flex-col gap-1 py-4" aria-label="Principal">
               {nav.map((item) => (
                 <Link
                   key={item.href}
@@ -95,17 +93,17 @@ export function Navbar() {
               ))}
               <div className="mt-2 grid grid-cols-2 gap-2 pt-2">
                 <Button asChild variant="outline" size="sm">
-                  <Link href="#contacto" onClick={() => setOpen(false)}>
+                  <Link href="/#contacto" onClick={() => setOpen(false)}>
                     Contacto
                   </Link>
                 </Button>
                 <Button asChild size="sm">
-                  <Link href="#plataformas" onClick={() => setOpen(false)}>
+                  <Link href="/#plataformas" onClick={() => setOpen(false)}>
                     Plataformas
                   </Link>
                 </Button>
               </div>
-            </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>

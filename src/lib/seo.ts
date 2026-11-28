@@ -1,6 +1,40 @@
+import type { Metadata } from "next";
+
 export const SITE_URL = "https://www.mufin.cl";
 export const SITE_NAME = "mufin";
 export const LEGAL_NAME = "MUFIN SpA";
+export const DTEX_URL = "https://www.dtex.cl/";
+export const PARKING_CASH_URL = "https://parkingcash.cl/";
+
+export function pageMetadata(title: string, description: string, pathname: string) {
+  const url = new URL(pathname, SITE_URL).href;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      locale: "es_CL",
+      siteName: SITE_NAME,
+      url,
+      title,
+      description,
+      images: [{
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "mufin — Tecnología para pagos, comercio y ciudades inteligentes",
+        type: "image/png",
+      }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/og-image.png"],
+    },
+  } satisfies Metadata;
+}
 
 // Combina Organization + LocalBusiness porque MUFIN tiene dirección física
 // (Villarrica). El multi-type es válido en schema.org y ayuda a búsquedas locales.
@@ -73,9 +107,8 @@ export const dtexSchema = {
   operatingSystem: "Android, Web",
   description:
     "Plataforma fintech para comercio: pagos con tarjeta, boleta electrónica, recargas y servicios. Integración con POS Android y múltiples adquirentes.",
-  url: `${SITE_URL}/#plataformas`,
+  url: DTEX_URL,
   publisher: { "@id": `${SITE_URL}/#organization` },
-  offers: { "@type": "Offer", price: "0", priceCurrency: "CLP" },
 } as const;
 
 export const parkingCashSchema = {
@@ -87,9 +120,8 @@ export const parkingCashSchema = {
   operatingSystem: "Android, iOS, Web",
   description:
     "Plataforma de smart parking: administración, fiscalización y recaudación de estacionamientos urbanos para operación municipal.",
-  url: `${SITE_URL}/#plataformas`,
+  url: PARKING_CASH_URL,
   publisher: { "@id": `${SITE_URL}/#organization` },
-  offers: { "@type": "Offer", price: "0", priceCurrency: "CLP" },
 } as const;
 
 export type BreadcrumbItem = { name: string; url: string };
