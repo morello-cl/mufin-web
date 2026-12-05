@@ -4,11 +4,13 @@ import * as React from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Section, Reveal } from "@/components/site/section";
 import { Button } from "@/components/ui/button";
+import { DTEX_URL, PARKING_CASH_URL } from "@/lib/seo";
 import Link from "next/link";
 
 const platforms = [
   {
     name: "DTEx",
+    url: DTEX_URL,
     tagline: "Plataforma fintech para comercio",
     description:
       "Procesamiento de pagos, boleta electrónica, recargas y servicios. Diseñada para integrarse con POS Android y operar con múltiples adquirentes.",
@@ -23,6 +25,7 @@ const platforms = [
   },
   {
     name: "ParkingCash",
+    url: PARKING_CASH_URL,
     tagline: "Smart parking municipal",
     description:
       "Administración, fiscalización y recaudación de estacionamientos urbanos. Operación municipal con app móvil, dashboard y reportería en tiempo real.",
@@ -82,12 +85,15 @@ export function Platforms() {
                   ))}
                 </ul>
 
-                <div className="mt-8 flex items-center gap-3">
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Button asChild size="sm">
+                    <a href={p.url}>
+                      Ir a {p.name}®
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </Button>
                   <Button asChild variant="outline" size="sm">
-                    <Link href="#contacto">
-                      Solicitar demo
-                      <ArrowUpRight className="ml-1 h-4 w-4" />
-                    </Link>
+                    <Link href="#contacto">Solicitar demo</Link>
                   </Button>
                 </div>
               </div>

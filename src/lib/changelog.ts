@@ -26,8 +26,9 @@ export type ChangelogRelease = {
 
 // Supports both Keep-a-Changelog (`## [0.1.0] - 2026-05-25`) and
 // commit-and-tag-version (`## [0.1.0](compare-url) (2026-05-25)` or `### [0.1.1] (date)`).
+// Prefer the date when the only parenthesized value could also look like a link.
 const HEADING_RELEASE =
-  /^#{2,3}\s+\[?(\d+\.\d+\.\d+(?:-[\w.]+)?|[Uu]nreleased)\]?(?:\([^)]*\))?(?:\s*[-(]\s*(\d{4}-\d{2}-\d{2})\)?)?\s*$/;
+  /^#{2,3}\s+\[?(\d+\.\d+\.\d+(?:-[\w.]+)?|[Uu]nreleased)\]?(?:\([^)]*\))??(?:\s*[-(]\s*(\d{4}-\d{2}-\d{2})\)?)?\s*$/;
 const HEADING_SECTION = /^#{3,4}\s+(.+)$/;
 const LIST_ITEM = /^[-*]\s+(.+)$/;
 const LINK_DEF = /^\[([^\]]+)\]:/;

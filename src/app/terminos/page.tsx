@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { LegalPage } from "@/components/legal/legal-page";
-import { SITE_URL, breadcrumbSchema, jsonLd } from "@/lib/seo";
+import { SITE_URL, breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Términos de uso",
-  description:
-    "Términos y condiciones de uso del sitio web mufin.cl. Propiedad intelectual, marcas registradas DTEx® y ParkingCash®, limitación de responsabilidad y ley aplicable.",
-  alternates: { canonical: `${SITE_URL}/terminos` },
-  robots: { index: true, follow: true },
-};
+export const metadata = pageMetadata(
+  "Términos de uso",
+  "Términos y condiciones de uso del sitio web mufin.cl. Propiedad intelectual, marcas registradas DTEx® y ParkingCash®, limitación de responsabilidad y ley aplicable.",
+  "/terminos",
+);
 
 const breadcrumb = breadcrumbSchema([
   { name: "Inicio", url: `${SITE_URL}/` },

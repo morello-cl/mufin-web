@@ -4,6 +4,21 @@ Todos los cambios notables de mufin.cl se documentan acá.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.2.0] - 2026-11-28
+
+### Agregado
+
+- Acceso al historial de versiones desde el menú principal.
+- Enlaces a los sitios oficiales de DTEx® y ParkingCash® en la portada y el pie de página.
+
+### Corregido
+
+- Se muestran las fechas de las versiones generadas por el proceso de publicación.
+
+### SEO
+
+- Títulos, descripciones y vistas previas específicas por página. Los datos estructurados enlazan a los sitios oficiales de los productos.
+
 ## 0.1.1 (2026-05-27)
 
 
@@ -46,5 +61,5 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - Tipografías Inter (sans) y JetBrains Mono (mono) vía `next/font` con `display: swap`.
 - `@tailwindcss/typography` para texto largo en páginas legales.
 
-[Unreleased]: https://github.com/morello-cl/mufin-web/compare/v0.1.0...HEAD
+[0.2.0]: https://github.com/morello-cl/mufin-web/compare/v0.1.1...v0.2.0
 [0.1.0]: https://github.com/morello-cl/mufin-web/releases/tag/v0.1.0

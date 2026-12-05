@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/site/navbar";
@@ -10,15 +9,14 @@ import {
   articleSchema,
   breadcrumbSchema,
   jsonLd,
+  pageMetadata,
 } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Changelog",
-  description:
-    "Historial de cambios del sitio mufin.cl. Nuevas funcionalidades, mejoras, correcciones y avances de la plataforma — versionado con Semantic Versioning.",
-  alternates: { canonical: `${SITE_URL}/changelog` },
-  robots: { index: true, follow: true },
-};
+export const metadata = pageMetadata(
+  "Changelog e historial de versiones",
+  "Consulta las novedades, mejoras y correcciones del sitio mufin.cl, organizadas por versión y fecha de publicación.",
+  "/changelog",
+);
 
 function formatDate(iso: string | null): string {
   if (!iso) return "";
@@ -41,11 +39,11 @@ export default function ChangelogPage() {
     { name: "Changelog", url: `${SITE_URL}/changelog` },
   ]);
 
-  const releaseArticles = releases
-    .filter((r) => !r.isUnreleased && r.date)
-    .map((r) =>
+  const releaseArticles = releases.flatMap((r) => {
+    if (r.isUnreleased || !r.date) return [];
+    return [
       articleSchema({
-        headline: `mufin v${r.version} — release notes`,
+        headline: `mufin v${r.version} — notas de versión`,
         description: r.sections
           .flatMap((s) => s.items)
           .slice(0, 3)
@@ -53,9 +51,10 @@ export default function ChangelogPage() {
           .replace(/<[^>]+>/g, "")
           .slice(0, 160),
         url: `${SITE_URL}/changelog#${r.version.toLowerCase()}`,
-        datePublished: `${r.date}T00:00:00-04:00`,
+        datePublished: r.date,
       }),
-    );
+    ];
+  });
 
   return (
     <>
@@ -139,11 +138,11 @@ export default function ChangelogPage() {
                     <div className="mt-6 space-y-6">
                       {rel.sections.map((section) => (
                         <section key={section.kind}>
-                          <span
+                          <h3
                             className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider ${kindTone(section.kind)}`}
                           >
                             {section.kind}
-                          </span>
+                          </h3>
                           <ul className="mt-3 space-y-2 pl-1 text-sm text-foreground/85">
                             {section.items.map((item, i) => (
                               <li

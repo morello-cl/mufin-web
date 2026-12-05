@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { Mail, MapPin } from "lucide-react";
 import { VERSION_TAG } from "@/lib/version";
+import { DTEX_URL, PARKING_CASH_URL } from "@/lib/seo";
 
 function LinkedinIcon({ className }: { className?: string }) {
   return (
@@ -15,8 +16,8 @@ const groups: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Plataformas",
     links: [
-      { label: "DTEx®", href: "/#plataformas" },
-      { label: "ParkingCash®", href: "/#plataformas" },
+      { label: "Ir a DTEx®", href: DTEX_URL },
+      { label: "Ir a ParkingCash®", href: PARKING_CASH_URL },
       { label: "Smart City", href: "/#smart-city" },
     ],
   },
@@ -27,6 +28,7 @@ const groups: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Infraestructura", href: "/#infraestructura" },
       { label: "Seguridad y PCI", href: "/#seguridad" },
       { label: "Casos reales", href: "/#casos" },
+      { label: "Changelog", href: "/changelog" },
     ],
   },
   {
@@ -34,7 +36,6 @@ const groups: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: "Política de privacidad", href: "/privacidad" },
       { label: "Términos de uso", href: "/terminos" },
-      { label: "Changelog", href: "/changelog" },
       { label: "Contacto", href: "/#contacto" },
     ],
   },

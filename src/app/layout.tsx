@@ -5,6 +5,7 @@ import {
   SITE_URL,
   jsonLd,
   organizationSchema,
+  pageMetadata,
   websiteSchema,
 } from "@/lib/seo";
 
@@ -20,74 +21,25 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+const homeMetadata = pageMetadata(
+  "mufin | Pagos, POS y gestión de estacionamientos en Chile",
+  "Conoce DTEx® para pagos, POS Android y boleta electrónica, y ParkingCash® para gestión y recaudación de estacionamientos urbanos en Chile.",
+  "/",
+);
+
 export const metadata: Metadata = {
+  ...homeMetadata,
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "mufin — Tecnología para pagos, comercio y ciudades inteligentes",
+    default: homeMetadata.title,
     template: "%s · mufin",
   },
-  description:
-    "Plataformas fintech y smart city para comercio, pagos y administración urbana. Creadores de DTEx® y ParkingCash®. Infraestructura cloud escalable con integraciones de medios de pago.",
   applicationName: "mufin",
   category: "technology",
   manifest: "/manifest.webmanifest",
-  alternates: {
-    canonical: SITE_URL,
-  },
-  keywords: [
-    "fintech",
-    "fintech latam",
-    "fintech chile",
-    "smart city",
-    "smart city latam",
-    "smart city chile",
-    "smart parking",
-    "smart parking latam",
-    "medios de pago",
-    "medios de pago latam",
-    "PSP",
-    "Payment Service Provider",
-    "pagos con tarjeta",
-    "estacionamientos urbanos",
-    "parking management",
-    "cloud infrastructure",
-    "PCI DSS",
-    "POS Android",
-    "boleta electrónica",
-    "administración de estacionamientos",
-    "DTEx",
-    "ParkingCash",
-    "mufin",
-  ],
   authors: [{ name: "MUFIN SpA", url: SITE_URL }],
   creator: "MUFIN SpA",
   publisher: "MUFIN SpA",
-  openGraph: {
-    type: "website",
-    locale: "es_CL",
-    alternateLocale: ["es", "es_PE", "es_BO", "es_AR", "es_CO", "es_MX"],
-    url: SITE_URL,
-    siteName: "mufin",
-    title: "mufin — Tecnología para pagos, comercio y ciudades inteligentes",
-    description:
-      "Plataformas fintech y smart city. Infraestructura cloud escalable para comercio, pagos y administración urbana.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "mufin — Tecnología para pagos, comercio y ciudades inteligentes",
-        type: "image/png",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "mufin — Tecnología para pagos, comercio y ciudades inteligentes",
-    description:
-      "Plataformas fintech y smart city para comercio, pagos y administración urbana.",
-    images: ["/og-image.png"],
-  },
   robots: {
     index: true,
     follow: true,

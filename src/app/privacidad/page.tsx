@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { LegalPage } from "@/components/legal/legal-page";
-import { SITE_URL, breadcrumbSchema, jsonLd } from "@/lib/seo";
+import { SITE_URL, breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Política de privacidad",
-  description:
-    "Cómo MUFIN SpA recolecta, usa y protege tus datos personales. Conforme a la Ley 19.628 y la Ley 21.719 de protección de datos personales de Chile.",
-  alternates: { canonical: `${SITE_URL}/privacidad` },
-  robots: { index: true, follow: true },
-};
+export const metadata = pageMetadata(
+  "Política de privacidad",
+  "Cómo MUFIN SpA recolecta, usa y protege tus datos personales. Conforme a la Ley 19.628 y la Ley 21.719 de protección de datos personales de Chile.",
+  "/privacidad",
+);
 
 const breadcrumb = breadcrumbSchema([
   { name: "Inicio", url: `${SITE_URL}/` },
